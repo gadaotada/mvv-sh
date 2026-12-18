@@ -49,7 +49,14 @@ function llms(origin: string): string {
 export function createSiteFiles(origin: string) {
     return {
         "sitemap.xml": sitemap(origin),
-        "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
+        "robots.txt": [
+            "User-agent: *",
+            "Content-Signal: search=yes, ai-input=yes, ai-train=no",
+            "Allow: /",
+            "",
+            `Sitemap: ${origin}/sitemap.xml`,
+            "",
+        ].join("\n"),
         "llms.txt": llms(origin),
     };
 }
