@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="<%= it.lang %>">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <% if (it.metadata) { %>
+      <%~ include("../components/metadata", it.metadata) %>
+    <% } else { %>
+      <title><%= it.title %></title>
+      <meta name="robots" content="noindex">
+    <% } %>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+    <link rel="describedby" href="/llms.txt" />
+    <script><%~ it.appScript %></script>
+    <% if (it.styles.href) { %>
+      <link rel="stylesheet" href="<%= it.styles.href %>" />
+    <% } else { %>
+      <style><%~ it.styles.css %></style>
+    <% } %>
+    <% for (const script of it.scripts) { %>
+      <script src="/js/<%= script %>.js" defer></script>
+    <% } %>
+    <%~ it.hotReload %>
+  </head>
+  <body class="grid min-h-svh bg-paper font-sans text-ink leading-[1.55]<% if (it.currentPath === "/") { %> home<% } %>">
+    <%~ include("../components/link", {
+      to: "#main", label: it.t("nav.skip"),
+      class: "absolute top-4 left-4 z-10 bg-paper p-4 not-focus:[transform:translateY(-200%)]",
+    }) %>
+    <span hidden id="new-tab"><%= it.t("link.newTab") %></span>
+    <%~ include("../components/header", it) %>
+    <main id="main" class="<%= it.currentPath === "/" ? "hero" : "page" %>" tabindex="-1">
+      <%~ it.body %>
+    </main>
+    <%~ include("../components/footer", it) %>
+    <% for (const script of it.inlineScripts) { %>
+      <script><%~ script %></script>
+    <% } %>
+  </body>
+</html>

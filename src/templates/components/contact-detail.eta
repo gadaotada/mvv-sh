@@ -1,0 +1,4 @@
+<span><%= it.label %></span>
+<strong class="font-semibold wrap-anywhere text-accent [&>svg]:inline-block">
+  <%= it.value %><% if (it.isWebLink) { %> <%~ include("./arrow-up-right") %><% } %>
+</strong>

@@ -1,0 +1,5 @@
+<svg aria-hidden="true" viewBox="0 0 90 24" fill="currentColor">
+  <path d="M0 24V0h8l6 11 6-11h8v24h-7V11l-7 12-7-12v13Z" />
+  <path d="M29 0h8l5 16 5-16h8l-9 24h-8ZM56 0h8l5 16 5-16h8l-9 24h-8Z" />
+  <circle cx="86" cy="20" r="4" />
+</svg>

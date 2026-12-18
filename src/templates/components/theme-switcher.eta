@@ -1,0 +1,8 @@
+<label class="dropdown relative">
+  <span class="sr-only"><%= it.t("theme.label") %></span>
+  <select class="h-10 cursor-pointer rounded-lg text-end max-sm:min-h-11" name="mode" autocomplete="off">
+    <% for (const mode of ["system", "light", "dark"]) { %>
+      <option value="<%= mode %>"><%= it.t("theme." + mode) %></option>
+    <% } %>
+  </select>
+</label>

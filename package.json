@@ -1,0 +1,40 @@
+{
+  "name": "mvv-sh",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "images": "node ./scripts/images.ts",
+    "predev": "npm run images",
+    "dev": "node --watch-path=./src --watch-path=./public/js --watch-path=./scripts/assets ./src/app.ts",
+    "build": "node ./scripts/build.ts",
+    "deploy": "cf deploy ./dist",
+    "budget": "npm run build && node ./scripts/budget.ts",
+    "sitemap": "node ./scripts/sitemap.ts",
+    "check:seo": "npm run build && node ./scripts/check-seo.ts",
+    "lint": "eslint . --ignore-pattern .cloudflare/",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "cf": "^1.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eta": "^4.6.1",
+    "express": "^5.3.0",
+    "fflate": "^0.8.4",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.64.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "terser": "^5.51.4",
+    "typescript-eslint": "^8.75.0"
+  }
+}

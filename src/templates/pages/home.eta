@@ -1,0 +1,27 @@
+<%
+  layout("../layouts/base", it);
+  const location = it.t("home.location");
+-%>
+<div class="relative z-1 stacked-hero:text-center">
+  <p class="byline flex flex-wrap items-center gap-x-4 text-[0.96rem]
+            stacked-hero:justify-center stacked-hero:gap-x-2 stacked-hero:text-[0.86rem]">
+    <%~ include("../components/link", {
+      to: "https://www.google.com/maps/search/?api=1&query=42.49723%2C27.47623",
+      class: "inline-flex min-h-6 items-center gap-1", contentTemplate: "./location",
+      label: location, ariaLabel: it.t("home.map", { location }),
+    }) %>
+  </p>
+  <h1 class="stacked-hero:mx-auto stacked-hero:max-w-[34rem]"><%= it.t("home.slogan") %></h1>
+  <p class="lead sm:max-w-[min(30em,94%)] stacked-hero:mx-auto stacked-hero:text-[1rem]"><%= it.t("home.intro") %></p>
+  <div class="actions stacked-hero:mt-[1.1rem] stacked-hero:justify-center">
+    <%~ include("../components/link", {
+      to: "/work", class: "action-button", label: it.t("home.work"),
+    }) %>
+    <%~ include("../components/link", {
+      to: "/cv.pdf", type: "application/pdf", target: "_blank", label: it.t("home.cv"),
+      class: "inline-flex items-center gap-2", icon: "arrow-up-right",
+    }) %>
+  </div>
+</div>
+<%~ include("../components/coast", it) %>
+<%~ include("../components/technology-tide", it) %>

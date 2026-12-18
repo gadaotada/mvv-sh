@@ -1,0 +1,96 @@
+<%
+  const day = it.id === "work";
+  const gallery = it.id === "projects";
+  const heading = { home: "home.name", work: "nav.work", projects: "projects.title", contact: "contact.title" };
+  const accent = day ? "#106441" : "#9ee5ac";
+  const ink = day ? "#103c32" : "#e5faec";
+-%>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 1200 630" width="<%= it.width %>" height="<%= it.height %>">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="<%= day ? '#faf9ec' : '#091f23' %>"/>
+      <stop offset="1" stop-color="<%= day ? '#d9f1e2' : '#123b39' %>"/>
+    </linearGradient>
+    <radialGradient id="sunset">
+      <stop stop-color="<%= day ? '#ffa75c' : '#e98866' %>"/>
+      <stop offset=".38" stop-color="<%= day ? '#ffe4a8' : '#495368' %>"/>
+      <stop offset="1" stop-color="<%= day ? '#ace4dd' : '#193d57' %>" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="<%= day ? '#58ada0' : '#1c4f57' %>"/>
+      <stop offset="1" stop-color="<%= day ? '#227677' : '#0c2c35' %>"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffeda4"/>
+      <stop offset="1" stop-color="#ffda76" stop-opacity="0"/>
+    </radialGradient>
+    <path id="gull" d="M0 0Q15 -4 23 10Q32 0 46 5Q31 3 22 15Q16 3 0 0Z"/>
+    <clipPath id="screen"><rect width="432" height="288" rx="14"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <ellipse cx="872" cy="467" rx="543" ry="510" fill="url(#sunset)"/>
+  <% if (!day) { %>
+    <g fill="#fff5ce">
+      <% for (let i = 0; i < 53; i++) { %>
+        <circle cx="<%= 673 + (i*191)%527 %>" cy="<%= 12 + (i*i*31)%414 %>" r="<%= i%4 === 0 ? 2 : 1 %>"/>
+      <% } %>
+    </g>
+  <% } %>
+  <% if (it.id === "home") { %>
+    <g transform="translate(812 380) rotate(-8)">
+      <circle r="154" fill="url(#light)"/>
+      <circle r="113" fill="#100f14" stroke="#fd9867" stroke-width="10"/>
+      <circle r="110" fill="none" stroke="#fff4cc" stroke-width="3"/>
+      <% for (const [radius, weight, tint] of [[169,18,'#e17444'],[156,9,'#ffb283'],[142,4,'#fff6d3']]) { %>
+        <path d="M-112 -16Q-<%= radius %> -15 -<%= radius %> 0A<%= radius %> 20 0 0 0 <%= radius %> 0Q<%= radius %> -15 112 -16"
+          fill="none" stroke="<%= tint %>" stroke-width="<%= weight %>" opacity="<%= weight === 18 ? .5 : 1 %>"/>
+      <% } %>
+    </g>
+  <% } else if (day) { %>
+    <circle cx="839" cy="373" r="118" fill="#fff2bc"/>
+    <circle cx="839" cy="373" r="108" fill="#fffbe0"/>
+  <% } else if (it.id === "contact") { %>
+    <path d="M562 400C766 533 827 224 697 294S783 406 830 216"
+      stroke="#9ee5ac" stroke-width="4" stroke-dasharray="10 14" stroke-linecap="round" fill="none"/>
+    <g transform="translate(748 105) rotate(-12)">
+      <path d="M0 47L190 0L111 137L79 82Z" fill="#e5faec"/>
+      <path d="M79 82L190 0L92 103L63 126Z" fill="#69c69b"/>
+      <path d="M63 126L83 89L96 109Z" fill="#35916f"/>
+    </g>
+  <% } %>
+  <% if (day || it.id === "home") { %>
+    <g fill="<%= ink %>">
+      <use xlink:href="#gull" transform="translate(702 161) rotate(5)"/>
+      <use xlink:href="#gull" transform="translate(766 116) scale(.7) rotate(-15)"/>
+    </g>
+  <% } %>
+  <path fill="<%= day ? '#619e89' : '#2b595b' %>" d="M0 498L110 476L236 492L482 497L679 457L727 467L817 420L879 440L951 401L1051 462L1200 391V512H0Z"/>
+  <path fill="<%= day ? '#42897b' : '#20454b' %>" d="M0 504L107 490L365 506L627 492L795 470L895 482L1010 437L1200 469V520H0Z"/>
+  <path fill="url(#water)" d="M0 503H1200V630H0Z"/>
+  <% for (let i = 0; i < 29; i++) { %>
+    <path d="M<%= (i*479)%1100 %> <%= 512 + (i*41)%114 %>h<%= 44 + (i*13)%86 %>"
+      stroke="#c6ffdd" stroke-width="3" opacity=".4"/>
+  <% } %>
+  <% if (gallery) { %>
+    <% for (const [index, screen] of it.screens.entries()) { %>
+      <g transform="<%= index ? 'translate(702 229) rotate(-4)' : 'translate(747 71) rotate(5)' %>">
+        <rect x="-7" y="-7" width="446" height="302" rx="21" fill="#163e40"/>
+        <image width="432" height="288" clip-path="url(#screen)" xlink:href="data:image/png;base64,<%~ screen %>"/>
+      </g>
+    <% } %>
+  <% } else { %>
+    <% for (let i = 0; i < 9; i++) { %>
+      <path d="M<%= 736+(i*49)%100 %> <%= 514+i*12 %>h<%= 135-i*8 %>" stroke="#ffe199" stroke-width="5" opacity=".75"/>
+    <% } %>
+    <%~ include("./components/social-lighthouse", {day}) %>
+  <% } %>
+  <g transform="translate(80 85)" color="<%= accent %>">
+    <svg width="142" height="38"><%~ include("./components/wordmark", it) %></svg>
+  </g>
+  <g font-family="sans-serif" fill="<%= ink %>">
+    <text x="77" y="284" font-size="<%= gallery ? 58 : 66 %>" font-weight="800" letter-spacing="-2.5"><%= it.t(heading[it.id]) %></text>
+    <text x="81" y="346" font-size="33" font-weight="600" fill="<%= accent %>"><%= it.t(it.id === "home" ? "seo.role" : "home.name") %></text>
+    <text x="81" y="394" font-size="27"><%= it.t(it.id === "home" ? "home.location" : "seo.role") %></text>
+  </g>
+</svg>

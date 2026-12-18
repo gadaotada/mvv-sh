@@ -1,0 +1,16 @@
+<% const destination = it.href(it.currentPath); -%>
+<!doctype html>
+<html lang="<%= it.lang %>">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="0;url=<%= destination %>">
+    <link rel="canonical" href="<%= it.metadata.url %>">
+    <title><%= it.t("site.title") %></title>
+  </head>
+  <body>
+    <main>
+      <%~ include("../components/link", { to: destination, static: true, label: it.t("site.title") }) %>
+    </main>
+  </body>
+</html>

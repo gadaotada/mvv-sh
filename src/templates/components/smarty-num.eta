@@ -1,0 +1,51 @@
+<%
+  // Sample toMoneyText outputs from gadaotada/smarty-num at 774e6ef.
+  const examples = [
+    {
+      amount: "123.45", currency: "EUR",
+      bg: "сто двадесет и три евро и четиридесет и пет цента",
+      en: "one hundred and twenty-three euros and forty-five cents",
+    },
+    {
+      amount: "1.01", currency: "GBP",
+      bg: "една британска лира и един пенс",
+      en: "one british pound and one penny",
+    },
+    {
+      amount: "2.02", currency: "BGN",
+      bg: "два лева и две стотинки",
+      en: "two bulgarian leva and two stotinki",
+    },
+  ];
+  const number = new Intl.NumberFormat(it.lang, { minimumFractionDigits: 2 });
+  const languages = it.languages.toSorted((a, b) => Number(b.active) - Number(a.active));
+-%>
+<div class="min-w-0 rounded-xl border border-line bg-accent/5 p-4 sm:p-8">
+  <fieldset class="min-w-0">
+    <legend class="mb-4 text-xl font-bold"><%= it.t("projects.smarty.choose") %></legend>
+    <div class="grid grid-cols-3 gap-x-1 gap-y-5 sm:gap-x-3">
+      <% for (const [index, example] of examples.entries()) {
+        const id = "smarty-" + example.currency;
+      %>
+        <div class="contents">
+          <input type="radio" name="smarty-amount" class="peer sr-only" id="<%= id %>"
+            value="<%= example.currency %>" aria-describedby="<%= id %>-words"<% if (index === 0) { %> checked<% } %>>
+          <label for="<%= id %>"
+            class="grid min-h-11 cursor-pointer place-items-center rounded-lg border border-line text-center text-xs font-semibold tabular-nums
+                   hover:bg-accent/10 peer-checked:bg-accent peer-checked:text-paper
+                   peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent sm:text-base">
+            <%= number.format(example.amount) %> <%= example.currency %>
+          </label>
+          <div id="<%= id %>-words" class="invisible col-span-full row-start-2 grid content-start gap-4 peer-checked:visible">
+            <% for (const { code, label } of languages) { %>
+              <div lang="<%= code %>" class="border-t border-line pt-3">
+                <p class="text-sm font-semibold text-accent"><%= label %></p>
+                <p class="mt-1 text-lg font-medium"><%= example[code] %></p>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </fieldset>
+</div>

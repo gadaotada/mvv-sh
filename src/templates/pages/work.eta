@@ -1,0 +1,44 @@
+<%
+  layout("../layouts/base", it);
+  const checks = [1, 2, 3, 4, 5];
+  const sections = ["technology", "details", "communication", "brief"];
+-%>
+<div class="page-columns items-center gap-y-8">
+  <div>
+    <h1 class="mt-0"><%= it.t("work.title") %></h1>
+    <p class="lead"><%= it.t("work.intro") %></p>
+    <%~ include("../components/work-bay") %>
+  </div>
+  <aside aria-labelledby="checklist-heading">
+    <h2 id="checklist-heading" class="mb-4 text-2xl font-bold"><%= it.t("work.checklist") %></h2>
+    <ul>
+      <% for (const check of checks) { %>
+        <li class="flex items-center gap-3 border-t border-line py-3 wide:py-4 last:pb-0">
+          <span class="font-bold text-accent" aria-hidden="true">✓</span>
+          <%= it.t("work.check." + check) %>
+        </li>
+      <% } %>
+    </ul>
+  </aside>
+</div>
+
+<% for (const section of sections) { %>
+  <section class="page-section page-columns items-center gap-y-3">
+    <h2 class="flex items-center gap-3 text-xl leading-tight font-bold text-balance paired:gap-6 paired:text-2xl">
+      <%~ include("../components/work-illustration", { section }) %>
+      <%= it.t("work." + section + ".title") %>
+    </h2>
+    <p class="leading-7"><%= it.t("work." + section + ".body") %></p>
+  </section>
+<% } %>
+
+<%~ include("../components/project-brief", it) %>
+
+<section class="page-section flex flex-wrap items-center justify-between gap-5">
+  <h2 class="section-title">
+    <%= it.t("work.contact") %>
+  </h2>
+  <%~ include("../components/link", {
+    to: "/contact", class: "action-button", label: it.t("work.action"), icon: "arrow-up-right",
+  }) %>
+</section>

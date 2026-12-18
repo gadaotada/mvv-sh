@@ -1,0 +1,15 @@
+<div class="tide-controls flex gap-1" hidden>
+  <button type="button" data-shuffle aria-label="<%= it.t("home.shuffle") %>"
+    class="grid size-10 cursor-pointer place-items-center rounded-full hover:bg-line">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q2-2 4-2h2m-3-3 3 3-3 3"/>
+    </svg>
+  </button>
+  <button type="button" data-motion aria-label="<%= it.t("home.animate") %>" aria-pressed="true"
+    class="group grid size-10 cursor-pointer place-items-center rounded-full hover:bg-line motion-reduce:hidden">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="hidden group-aria-pressed:inline" d="M8 5v14m8-14v14"/>
+      <path class="group-aria-pressed:hidden" d="M6 4l13 8-13 8Z"/>
+    </svg>
+  </button>
+</div>

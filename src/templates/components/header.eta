@@ -1,0 +1,36 @@
+<%
+  const navItems = [
+    { to: "/work", label: it.t("nav.work") },
+    { to: "/projects", label: it.t("nav.projects") },
+    { to: "/contact", label: it.t("nav.contact") },
+  ];
+-%>
+<header class="site-header sticky top-0 z-1 grid self-start items-center">
+  <%~ include("./link", {
+    to: "/", class: "logo justify-self-start text-accent", ariaLabel: it.t("nav.home"), contentTemplate: "./wordmark",
+  }) %>
+  <div id="site-menu" popover>
+    <nav class="site-nav flex font-semibold" aria-label="<%= it.t("nav.main") %>">
+      <% for (const item of navItems) { %>
+        <%~ include("./link", { ...item, class: "relative inline-flex items-center", indicator: true }) %>
+      <% } %>
+    </nav>
+  </div>
+  <div class="preferences flex items-center font-semibold">
+    <%~ include("./lang-switcher", it) %>
+    <%~ include("./theme-switcher", it) %>
+  </div>
+  <button
+    type="button"
+    class="menu-toggle -mr-2 size-11 cursor-pointer items-center justify-center"
+    aria-label="<%= it.t("nav.menu") %>"
+    popovertarget="site-menu"
+  >
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M2 5h20" />
+      <path d="M2 12h20" />
+      <path d="M2 19h20" />
+    </svg>
+  </button>
+</header>

@@ -1,0 +1,77 @@
+<%
+  // Supply src with its intrinsic width and height, plus optional same-ratio variants
+  // such as { 600: "/images/projects/tours-600.webp" }. Use alt: "" for decorative images.
+  // Optional avif maps pixel widths to AVIF URLs, including the full size.
+  // For a prominent first-screen image, set priority: true and sizes to its layout width.
+  const { src, alt, width, height, variants = {}, priority = false } = it;
+  const isDimension = (value) => Number.isSafeInteger(value) && value > 0;
+  const hasText = (value) => typeof value === "string" && value.trim().length > 0;
+
+  if (!hasText(src)) throw new Error("Image requires a non-empty src");
+  if (alt !== "" && !hasText(alt)) {
+    throw new Error('Image requires alt text. Use alt: "" for a decorative image.');
+  }
+  if (!isDimension(width) || !isDimension(height)) {
+    throw new Error("Image width and height must be positive integers");
+  }
+
+  if (typeof priority !== "boolean") throw new Error("Image priority must be a boolean");
+  const loading = priority ? "eager" : (it.loading ?? "lazy");
+  if (loading !== "lazy" && loading !== "eager") {
+    throw new Error('Image loading must be "lazy" or "eager"');
+  }
+  const sizes = it.sizes ?? (loading === "lazy" ? "auto, 100vw" : "100vw");
+
+  function checkSources(sources, name) {
+    if (!sources || typeof sources !== "object" || Array.isArray(sources)) {
+      throw new Error(`Image ${name} must map pixel widths to URLs`);
+    }
+  }
+
+  function formatCandidate([pixels, url]) {
+    const candidateWidth = Number(pixels);
+    if (!isDimension(candidateWidth) || String(candidateWidth) !== pixels) {
+      throw new Error(`Invalid image variant width: ${pixels}`);
+    }
+    if (!hasText(url) || /\s|,$/.test(url)) {
+      throw new Error(`Invalid image URL for ${pixels}w. Encode spaces in responsive URLs.`);
+    }
+    return `${url} ${pixels}w`;
+  }
+
+  checkSources(variants, "variants");
+  if (Object.hasOwn(variants, width)) {
+    throw new Error("Image variants must not repeat the width of src");
+  }
+  const candidates = Object.entries({ ...variants, [width]: src });
+  const srcset = candidates.length > 1 ? candidates.map(formatCandidate).join(", ") : "";
+  let avifSrcset = "";
+  if (it.avif !== undefined) {
+    checkSources(it.avif, "avif");
+    avifSrcset = Object.entries(it.avif).map(formatCandidate).join(", ");
+    if (!avifSrcset) throw new Error("Image avif requires at least one source");
+  }
+  if ((srcset || avifSrcset) && !hasText(sizes)) {
+    throw new Error("Image sizes must be a non-empty string");
+  }
+-%>
+<% if (avifSrcset) { %>
+<picture class="block">
+  <source type="image/avif" srcset="<%= avifSrcset %>" sizes="<%= sizes %>">
+<% } -%>
+<img
+  src="<%= src %>"
+<% if (srcset) { %>  srcset="<%= srcset %>"
+  sizes="<%= sizes %>"
+<% } -%>
+  alt="<%= alt %>"
+  width="<%= width %>"
+  height="<%= height %>"
+  loading="<%= loading %>"
+  decoding="async"
+<% if (priority) { %>  fetchpriority="high"
+<% } -%>
+<% if (it.class) { %>  class="<%= it.class %>"
+<% } -%>
+>
+<% if (avifSrcset) { %></picture><% } %>

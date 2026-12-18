@@ -1,0 +1,631 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../templates/layouts";
+@source "../templates/components/{header,footer,link,arrow-up-right,wordmark,lang-switcher,theme-switcher}.eta";
+
+@custom-variant paired {
+  @media (width > 34rem) {
+    @slot;
+  }
+}
+
+@custom-variant wide {
+  @media (width > 56rem) {
+    @slot;
+  }
+}
+
+@property --glass-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --scroll-track {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --scroll-accent {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --thumb-strength {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 75%;
+}
+
+/* Inline the spacing scale in utilities to keep each page’s CSS small. */
+@theme inline {
+  --spacing: 0.25rem;
+}
+
+/* Grove */
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --color-paper: light-dark(#eef6e9, #0b2824);
+  --color-ink: light-dark(#103c32, #e5faec);
+  --color-accent: light-dark(#106441, #9ee5ac);
+  --color-line: color-mix(in srgb, var(--color-ink) 19%, transparent);
+  --container-site: 84rem;
+  --spacing-actions: clamp(1rem, 3vw, 2.6rem);
+  --spacing-section: clamp(1.25rem, 2.5vw, 2.5rem);
+  --text-display: min(4.5vw, 3.8rem);
+  --text-display--line-height: 1.07;
+  --text-display--letter-spacing: -0.05em;
+  --text-display--font-weight: 800;
+  --text-lead: clamp(1.05rem, 1.42vw, 1.24rem);
+  --animate-adrift: adrift 4s ease-in-out;
+
+  @keyframes adrift {
+    30% { transform: translateY(-7px) rotate(6deg); }
+    70% { transform: translateY(3px) rotate(-4deg); }
+  }
+}
+
+@layer base {
+  /* Keep the inline reset smaller than full Preflight by targeting the elements used here. */
+  *, ::before, ::after, ::backdrop {
+    @apply m-0 box-border p-0;
+    border: 0 solid;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3 {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  ul, ol {
+    @apply list-none;
+  }
+
+  svg, img, canvas {
+    @apply block align-middle;
+  }
+
+  img {
+    @apply h-auto max-w-full;
+  }
+
+  input, textarea, select, button {
+    @apply rounded-none bg-transparent text-inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+
+  :root {
+    color-scheme: light dark;
+    scrollbar-gutter: stable;
+    --night-sky: linear-gradient(#091f23, #10342e);
+    --sky-fade: 1.2s cubic-bezier(0.8, 0, 0.2, 1);
+    --night-page: radial-gradient(ellipse 45% 45rem at 82% 100%, #163542, transparent), var(--night-sky);
+    --night: 0;
+    --day: calc(1 - var(--night));
+    --gutter: max(6vw, 50vw - var(--container-site) / 2);
+    --header-clearance: 7rem;
+
+    @supports not (scrollbar-gutter: stable) {
+      overflow-y: scroll;
+    }
+
+    @media (forced-colors: none) and (prefers-contrast: no-preference) {
+      --scroll-track: var(--color-paper);
+      --scroll-accent: var(--color-accent);
+      --scroll-thumb: color-mix(in srgb, var(--scroll-accent) var(--thumb-strength, 75%), var(--scroll-track));
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+
+      @media (hover: hover) and (pointer: fine) {
+        /* On touch screens, fading inherited colors and the scrollbar repaints the scene. */
+        @media (prefers-reduced-motion: no-preference) {
+          --ui-fade: 420ms ease-in-out;
+
+          transition:
+            --scroll-track var(--ui-fade),
+            --scroll-accent var(--ui-fade),
+            --thumb-strength 200ms ease;
+
+          &:has(> body.home) {
+            --ui-fade: var(--sky-fade);
+            --glass-fade: 0.6s calc(0.6s * var(--day));
+          }
+        }
+
+        @supports selector(::-webkit-scrollbar-thumb) {
+          /* Scrollbar pseudo-elements cannot transition directly. Use the root
+             background as the track and its animated color for the thumb. */
+          scrollbar-color: auto;
+          background-color: var(--scroll-track);
+          color: var(--scroll-thumb);
+
+          /* The scrollbar belongs to the viewport, outside the body. */
+          &:hover:not(:has(> body:hover)) {
+            --thumb-strength: 100%;
+          }
+
+          &::-webkit-scrollbar {
+            background-color: transparent;
+          }
+
+          &::-webkit-scrollbar-thumb {
+            background: currentColor padding-box;
+            border: 3px solid transparent;
+            border-radius: 1rem;
+          }
+        }
+      }
+    }
+  }
+
+  /* Only content needs clearance. The sticky header's controls are already visible. */
+  main,
+  main :is([id], :focus),
+  footer :focus {
+    scroll-margin-top: var(--header-clearance);
+  }
+
+  :root[data-theme="light"],
+  :root:has([name="mode"] option[value="light"]:checked) {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"],
+  :root:has([name="mode"] option[value="dark"]:checked) {
+    color-scheme: dark;
+    --page-bg: var(--night-page);
+    --night: 1;
+    --night-loops: infinite;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"],
+    :root:not([data-theme]):has([name="mode"] option[value="system"]:checked) {
+      --page-bg: var(--night-page);
+      --night: 1;
+      --night-loops: infinite;
+    }
+  }
+
+  body {
+    @apply grid-rows-[auto_1fr_auto];
+  }
+
+  body:not(.home) {
+    background-image: var(--page-bg, linear-gradient(160deg, #fcf9ef, var(--color-paper) 48%, #dcecdc));
+  }
+
+  h1 {
+    @apply my-[0.4em] text-display text-balance;
+  }
+
+  main a:hover,
+  footer a:hover {
+    @apply underline underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-accent;
+  }
+}
+
+/* Compile shared patterns only on pages that use them. */
+@utility action-button {
+  @apply inline-flex cursor-pointer items-center gap-3 rounded-lg bg-accent font-semibold text-paper;
+  @apply px-[1.45rem] py-[0.85rem];
+
+  @media (max-width: 48rem) {
+    @apply px-4 py-[0.65rem];
+  }
+}
+
+@utility actions {
+  @apply mt-7 flex flex-wrap items-center gap-actions font-semibold;
+}
+
+@utility lead {
+  @apply text-lead text-balance;
+}
+
+@utility page-columns {
+  @apply grid grid-cols-1 items-start gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-5 wide:grid-cols-2;
+}
+
+@utility page-section {
+  @apply mt-section border-t border-line pt-section;
+}
+
+@utility section-title {
+  @apply text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] font-extrabold tracking-[-0.06em] text-balance;
+}
+
+@layer components {
+  /* Keep the backdrop filter on the element that owns the view transition. */
+  .site-header {
+    @apply grid-cols-[1fr_auto_auto] gap-x-[clamp(1.25rem,3vw,2.6rem)] px-(--gutter) py-7;
+
+    --glass-color: light-dark(#eef6e9, #071d27);
+    --glass-blur: none;
+    --glass-shadow: 0 1px calc(3px * var(--day)) light-dark(#051c1824, var(--color-line));
+    background-color: var(--glass-color);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    @media not (prefers-reduced-transparency: reduce) {
+      .site-header {
+        --glass-color: light-dark(#eef6e9c7, #071d27d6);
+        --glass-blur: blur(4px);
+        --menu-tint: 84%;
+      }
+    }
+  }
+
+  .logo {
+    @apply text-[2.4rem];
+
+    svg {
+      @apply h-[1em] w-[min(2em,16vw)];
+    }
+  }
+
+  .menu-toggle {
+    @apply hidden;
+  }
+
+  /* Keep the same links in the desktop grid and the mobile popover. */
+  #site-menu {
+    @apply static contents text-inherit;
+  }
+
+  .site-nav {
+    @apply items-center gap-actions;
+  }
+
+  .site-nav a {
+    @apply min-h-9;
+  }
+
+  .nav-indicator {
+    @apply inset-x-0 -bottom-1 h-0.5;
+  }
+
+  .page {
+    @apply px-(--gutter) py-16;
+  }
+
+  footer {
+    @apply px-(--gutter) py-6.75;
+  }
+
+  .preferences {
+    @apply gap-3 text-sm;
+  }
+
+  .dropdown select {
+    @apply block appearance-none pr-7 pl-2;
+  }
+
+  .dropdown::after {
+    content: "";
+    @apply pointer-events-none absolute top-1/2 right-2.5 size-1.5 rotate-45 border-r-2 border-b-2;
+    translate: 0 -66.667%;
+  }
+
+  /* Keep the native menu on browsers without customizable selects. */
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    .dropdown select,
+    .dropdown select::picker(select) {
+      appearance: base-select;
+    }
+
+    .dropdown select {
+      @apply flex items-center justify-center;
+      /* Fit the Bulgarian labels and the selected option's checkmark. */
+      min-width: 9.25em;
+    }
+
+    .dropdown select::picker-icon {
+      @apply hidden;
+    }
+
+    .dropdown:has(select:open)::after {
+      @apply rotate-225;
+      translate: 0 -33.333%;
+    }
+
+    .dropdown select::picker(select) {
+      @apply min-w-0 border border-line bg-paper p-1.5 text-ink;
+      border-radius: inherit;
+      width: anchor-size(width);
+      inset: auto;
+      top: calc(anchor(bottom) + 0.375rem);
+      right: anchor(right);
+      box-shadow: 0 10px 28px #051c1826;
+    }
+
+    .dropdown option {
+      @apply flex min-h-10 cursor-pointer items-center justify-between gap-1 rounded-lg px-2;
+    }
+
+    .dropdown option:checked {
+      @apply bg-accent/15 text-accent;
+    }
+
+    .dropdown option::checkmark {
+      order: 1;
+    }
+
+    .dropdown option:focus-visible {
+      @apply outline-2 -outline-offset-2 outline-accent;
+    }
+
+    .dropdown option:hover {
+      @apply bg-line;
+    }
+  }
+
+  @media (scripting: none) {
+    .languages {
+      @apply hidden;
+    }
+  }
+
+  @media (max-width: 52rem) {
+    :root {
+      --mobile-bar: 4.25rem;
+      --header-clearance: calc(var(--mobile-bar) + 1rem);
+    }
+
+    .site-header {
+      @apply gap-x-2 py-0;
+      min-height: var(--mobile-bar);
+    }
+
+    .logo {
+      @apply text-[1.9rem];
+    }
+
+    .preferences {
+      @apply gap-1 text-[0.8125rem];
+    }
+
+    .site-nav {
+      @apply gap-4 text-sm;
+    }
+  }
+
+  @media (width < 40rem) {
+    @supports not selector(:popover-open) {
+      :root {
+        --header-clearance: 8.5rem;
+      }
+
+      .site-header {
+        @apply grid-cols-[1fr_auto] gap-y-3 py-4;
+      }
+
+      .preferences {
+        @apply col-start-2 row-start-1;
+      }
+
+      .site-nav {
+        @apply col-span-full justify-center;
+        gap: min(8vw, 3rem);
+        font-size: clamp(0.8rem, 4vw, 0.85rem);
+      }
+    }
+
+    @supports selector(:popover-open) {
+      .menu-toggle {
+        @apply flex;
+      }
+
+      .menu-toggle path {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .menu-toggle path {
+          transition: transform 200ms ease, opacity 150ms ease;
+        }
+      }
+
+      #site-menu:popover-open ~ .menu-toggle {
+        path:first-child {
+          transform: translateY(7px) rotate(45deg);
+        }
+
+        path:nth-child(2) {
+          opacity: 0;
+        }
+
+        path:last-child {
+          transform: translateY(-7px) rotate(-45deg);
+        }
+      }
+
+      #site-menu:not(:popover-open) {
+        @apply hidden;
+      }
+
+      body:has(#site-menu:popover-open)::after {
+        content: "";
+        @apply pointer-events-none fixed inset-0 z-0;
+        background: #0319144d;
+      }
+
+      /* Share one tint across the sticky bar and the top-layer popover. */
+      .site-header:has(> #site-menu:popover-open) {
+        --glass-color: color-mix(in srgb, light-dark(#f8fff8, #19453e) var(--menu-tint, 100%), transparent);
+        --glass-shadow: none;
+        @apply text-ink;
+      }
+
+      #site-menu:popover-open {
+        @apply fixed m-0 block w-full overflow-y-auto overscroll-contain border-b border-line;
+        inset: var(--mobile-bar) 0 auto;
+        max-height: calc(100dvh - var(--mobile-bar));
+        padding: 0 var(--gutter) 0.75rem;
+        background-color: var(--glass-color);
+        backdrop-filter: var(--glass-blur);
+        box-shadow: 0 16px 16px -8px #051c1833;
+      }
+
+      .site-nav {
+        @apply flex-col items-stretch gap-0 text-base;
+      }
+
+      .site-nav a {
+        @apply min-h-12;
+      }
+
+      .site-nav a + a {
+        @apply border-t border-line;
+      }
+
+      .nav-indicator {
+        @apply inset-auto right-2 size-2;
+      }
+    }
+  }
+
+  @media (width < 26rem) {
+    .site-header {
+      @apply gap-x-1;
+    }
+
+    .preferences {
+      @apply text-[clamp(0.75rem,3.75vw,0.8125rem)];
+    }
+
+    .dropdown select {
+      @apply pr-5 pl-1;
+      min-width: 7.75em;
+    }
+
+    .dropdown::after {
+      @apply right-1.5;
+    }
+
+    .dropdown select::picker(select) {
+      @apply p-1;
+    }
+
+    .dropdown option {
+      @apply gap-0.5 px-1;
+    }
+  }
+
+  @media (width < 22.5rem) {
+    .site-header {
+      @apply px-2;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    :root {
+      --gutter: 5vw;
+    }
+
+    h1 {
+      @apply my-[0.5em] text-[clamp(2rem,8.75vw,3.4rem)];
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Fade in just the glass as the first content slides under the header. */
+  @supports (animation-timeline: scroll()) and (animation-range: 0 1.5rem) {
+    .site-header:not(:has(> #site-menu:popover-open)) {
+      background-color: transparent;
+      backdrop-filter: none;
+      box-shadow: none;
+      animation: header-glass linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1.5rem;
+    }
+
+    @keyframes header-glass {
+      to {
+        background-color: var(--glass-color);
+        backdrop-filter: var(--glass-blur);
+        box-shadow: var(--glass-shadow);
+      }
+    }
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  header {
+    view-transition-name: site-header;
+  }
+
+  .nav-indicator {
+    view-transition-name: nav-indicator;
+  }
+
+  main {
+    view-transition-name: page-content;
+  }
+
+  ::view-transition-group(nav-indicator) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation-duration: 150ms;
+  }
+
+  ::view-transition-old(page-content) {
+    animation: 150ms ease-out both vt-fade-out;
+  }
+
+  ::view-transition-new(page-content) {
+    animation: 200ms ease-out both vt-fade-in;
+  }
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

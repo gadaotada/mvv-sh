@@ -1,0 +1,17 @@
+<g transform="translate(1040 0)">
+  <path fill="#123033" d="M-1 67H2V125H-1Z"/>
+  <path fill="#ff7747" d="M-58 139L0 90L58 139Z"/>
+  <path fill="#983d2c" d="M0 90L31 139H58Z"/>
+  <path fill="#fff1d2" d="M-32 233H32L57 513H-57Z"/>
+  <path fill="#f46a40" d="M-38 297H38L43 357H-43ZM-48 417H48L54 477H-54Z"/>
+  <path fill="#112e31" opacity=".22" d="M32 233H8V513H57Z"/>
+  <path fill="#143737" d="M-8 255H7V283H-8ZM-8 372H7V401H-8ZM-12 483H12V513H-12Z"/>
+  <rect x="-39" y="137" width="78" height="87" fill="#fff1a7"/>
+  <circle cy="180" r="126" fill="url(#light)" opacity="<%= it.day ? .35 : .82 %>"/>
+  <path d="M-39 140V222M-20 140V222M20 140V222M39 140V222M-69 222V194H69V222M-55 194V222M0 194V222M55 194V222"
+    stroke="#143233" stroke-width="5" fill="none"/>
+  <path fill="#112e31" d="M-58 137H58V145H-58ZM-72 219H72V229L48 242H-48L-72 229Z"/>
+  <path fill="<%= it.day ? '#275755' : '#0e252a' %>"
+    d="M-218 630L-151 573L-112 555L-79 512L-31 501L68 501L109 402L124 445L160 333V630Z"/>
+  <path fill="#386963" d="M-218 630L-151 573L-112 555L-79 512L-31 501L-81 526L-95 566Z"/>
+</g>

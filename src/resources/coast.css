@@ -1,0 +1,726 @@
+/* The square drawing anchors the scene to the waterline. Distances in cqw
+   scale with the drawing, while the sky and sea span the entire hero. */
+.coast {
+  --sky: ellipse calc(var(--coast) * 0.87) calc(var(--coast) * 0.83) at
+    calc(100% - var(--coast) * 0.69) calc(100% - var(--water-height));
+  background:
+    radial-gradient(var(--sky), #ffbd82, #ffe2ac 28%, #b9e2dd 57%, transparent),
+    linear-gradient(#edf7ea, #e2f0de);
+}
+.coast::before {
+  content: "";
+  @apply absolute inset-0;
+  background:
+    radial-gradient(var(--sky), #bd735f, #415461 28%, #163542 57%, transparent),
+    var(--night-sky);
+}
+/* Continue the water's night fade behind the footer text. */
+.home footer {
+  @apply relative isolate;
+  background: #eef6e9;
+}
+.home footer::before {
+  content: "";
+  @apply absolute inset-0 -z-1;
+  background: linear-gradient(#0c2c35, #071d27);
+}
+.home footer::before,
+.coast::before,
+.stars,
+.singularity,
+.bay i {
+  opacity: var(--night);
+}
+.drawing::before {
+  left: 10%;
+  top: 31%;
+  width: 42%;
+  @apply aspect-square rounded-[50%];
+  background: linear-gradient(#ffffed, #fff5ab 55%, #ffc567);
+  box-shadow:
+    0 0 5cqw #fff6ac,
+    0 0 16cqw 6cqw #ffe47e99;
+  opacity: var(--day);
+}
+.drawing {
+  inset: auto 0 calc(var(--water-height) - var(--coast) * 0.3) auto;
+  width: var(--coast);
+}
+.drawing i,
+.drawing ::before,
+.drawing ::after,
+.drawing::before,
+.drawing::after {
+  @apply absolute not-italic;
+}
+.drawing ::before,
+.drawing ::after,
+.drawing::before,
+.drawing::after {
+  content: "";
+}
+
+/* Night sky and accretion disk */
+.stars {
+  top: 5%;
+  width: 0.38%;
+  color: #fffbd9;
+  box-shadow:
+    6cqw 18cqw,
+    42cqw -1cqw,
+    36cqw 5cqw,
+    94cqw 3cqw,
+    80cqw 9cqw,
+    57cqw -4cqw,
+    31cqw 16cqw,
+    88cqw 42cqw,
+    75cqw 24cqw,
+    87cqw 14cqw,
+    84cqw 36cqw,
+    14cqw 37cqw,
+    21cqw 24cqw,
+    48cqw 12cqw,
+    4cqw 46cqw,
+    55cqw 29cqw,
+    54cqw 6cqw,
+    19cqw -4cqw,
+    3cqw 6cqw,
+    9cqw -7cqw,
+    57cqw -9cqw,
+    60cqw 14cqw,
+    70cqw -7cqw,
+    71cqw 4cqw,
+    78cqw 31cqw,
+    93cqw 22cqw,
+    90cqw -6cqw,
+    2cqw 44cqw,
+    51cqw 45cqw,
+    55cqw 50cqw,
+    75cqw 39cqw;
+}
+.stars::before {
+  width: 50%;
+  @apply aspect-square rounded-[50%];
+  box-shadow:
+    -7cqw -7cqw,
+    13cqw 26cqw,
+    10cqw 9cqw,
+    39cqw 0,
+    5cqw 14cqw,
+    26cqw -6cqw,
+    35cqw 46cqw,
+    1cqw 28cqw,
+    13cqw 43cqw,
+    54cqw 19cqw,
+    38cqw 15cqw,
+    64cqw -3cqw,
+    78cqw 6cqw,
+    47cqw 3cqw,
+    59cqw 18cqw,
+    86cqw 25cqw,
+    77cqw 20cqw,
+    97cqw -2cqw,
+    19cqw 35cqw,
+    11cqw 39cqw;
+}
+.singularity {
+  left: -60%;
+  top: clamp(8%, 8vw - 9%, 13%);
+  scale: 0.92;
+  width: 136%;
+  height: 80%;
+  rotate: -8deg;
+  /* Keep the disk and its glow inside the gap between the copy and the tower. */
+  --disk-inset: 8%;
+  --plasma: conic-gradient(
+    from -60deg,
+    transparent,
+    white 8%,
+    transparent 20%,
+    #ffe1be 29%,
+    transparent 35% 45%,
+    white 56%,
+    transparent 62% 70%,
+    #ffc098 74%,
+    transparent 85%,
+    white 94%,
+    transparent
+  );
+}
+/* The far side of the disk bends over the shadow. */
+.lens {
+  --bend: shape(
+    from var(--disk-inset) 50%,
+    curve to 30% 34% with 22% 47% / 26% 47%,
+    curve to 50% 14.5% with 33% 24% / 40% 14.5%,
+    curve to 70% 34% with 60% 14.5% / 67% 24%,
+    curve to calc(100% - var(--disk-inset)) 50% with 74% 47% / 78% 47%,
+    close
+  );
+  clip-path: var(--bend);
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    #e36135 30%,
+    #ffb47a 48%,
+    #e36135 72%,
+    transparent 94%
+  );
+  opacity: 0.42;
+  mask: radial-gradient(ellipse calc(50% - var(--disk-inset)) 55%, black 59%, transparent 98%);
+}
+.lens + .lens {
+  scale: 0.94;
+  opacity: 1;
+}
+.lens::before {
+  inset: -19% 9%;
+  border-radius: 50%;
+  background: var(--plasma);
+}
+.lens::after {
+  @apply inset-0;
+  scale: 0.96;
+  clip-path: var(--bend);
+  background: linear-gradient(
+    90deg,
+    #ab3e23aa 15%,
+    #ffdeb0 32%,
+    #fff7df 50%,
+    #ffc993 68%,
+    #c14929bb 85%
+  );
+}
+.event-horizon {
+  width: 36%;
+  left: 32%;
+  translate: 0 -50%;
+  background: #060507;
+  box-shadow:
+    0 0 0.24cqw 0.18cqw #fffbe4,
+    0 0 0.8cqw 0.45cqw #ffdbaa,
+    0 0 1.3cqw 0.9cqw #ff814c,
+    0 0 2.4cqw 1.3cqw #eb563788,
+    0 0 7cqw 3cqw #df693c44;
+}
+.event-horizon::before {
+  inset: -19%;
+  border-radius: 50%;
+  background: var(--plasma);
+  mask: radial-gradient(
+    closest-side,
+    transparent 72%,
+    black 74%,
+    transparent 79%,
+    #0008 81%,
+    transparent 82% 84%,
+    #0005 85%,
+    transparent 87%
+  );
+}
+.singularity::before,
+.singularity::after {
+  inset: 39% var(--disk-inset) 38%;
+  background: radial-gradient(closest-side, #ffae67 24%, #ff87499a 53%, #e94d1944 72%, transparent);
+}
+.singularity::after {
+  inset: 47% var(--disk-inset) 40%;
+  background: radial-gradient(closest-side, #ff884c90, #e54f2022 60%, transparent);
+}
+/* Only the near edge of the shallow ellipse crosses the shadow. */
+.disk {
+  inset: 42% var(--disk-inset);
+  mask:
+    linear-gradient(transparent 33%, black 53%),
+    radial-gradient(ellipse 40% 55% at 50% 4%, transparent 78%, black),
+    radial-gradient(closest-side, transparent 19%, #0003 39%, black 64% 69%, #0007 84%, transparent);
+  mask-composite: intersect;
+  background: radial-gradient(
+    closest-side,
+    #8e3923 25%,
+    #dd592f 44%,
+    #ffb078 57%,
+    #fffbe0 64%,
+    #fff9df 68%,
+    #fe8350 74%,
+    #dd4d29 78%,
+    #ff9a5c 81%,
+    #ae391d 84%,
+    #dd632c 87%,
+    #94331f 90%,
+    #f47e44 92%,
+    #6d2813 97%,
+    transparent
+  );
+}
+.disk::before,
+.disk::after {
+  inset: 0 0 0 -100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffb07733 20%,
+    #fff6ca77 29%,
+    transparent 39%,
+    #ffb68755 58%,
+    #fff5df77 70%,
+    transparent 92%
+  );
+  background-size: 50% 100%;
+}
+.disk::after {
+  background-image:
+    radial-gradient(ellipse 13% 6% at 28% 79%, #ffffdeb0, transparent),
+    radial-gradient(ellipse 16% 8% at 72% 82%, #fffbdbcc, transparent);
+}
+@supports not (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  .lens {
+    @apply hidden;
+  }
+}
+
+/* Hills, sea and reflections */
+.ridge {
+  background: light-dark(#89b6a8, #265659);
+  bottom: 28%;
+  height: 23%;
+  clip-path: polygon(
+    0 76%,
+    6% 85%,
+    16% 90%,
+    25% 80%,
+    31% 86%,
+    41% 61%,
+    46% 65%,
+    51% 44%,
+    56% 47%,
+    61% 64%,
+    68% 80%,
+    72% 78%,
+    78% 57%,
+    89% 71%,
+    100% 10%,
+    100% 100%,
+    0 100%
+  );
+}
+.ridge::after {
+  @apply inset-0;
+  background: light-dark(#649e91, #1c444b);
+  clip-path: polygon(
+    0 79%,
+    9% 95%,
+    32% 100%,
+    46% 73%,
+    50% 72%,
+    54% 60%,
+    68% 100%,
+    81% 69%,
+    100% 47%,
+    100% 100%,
+    0 100%
+  );
+}
+.bay {
+  top: 70%;
+  background: linear-gradient(#42ad98, #0d5048 32cqw);
+}
+.bay i {
+  @apply inset-0 -z-1;
+  background: linear-gradient(#174c55, #071d27 32cqw);
+}
+.bay::before {
+  width: 16cqw;
+  height: 0.5cqw;
+  right: 61cqw;
+  top: 1cqw;
+  color: #ffe09f;
+  @apply bg-current;
+  box-shadow:
+    3cqw 1cqw,
+    -3cqw 2cqw,
+    1cqw 4cqw,
+    5cqw 5cqw,
+    -2cqw 7cqw,
+    2cqw 10cqw,
+    -4cqw 14cqw,
+    1cqw 18cqw,
+    -22cqw 7cqw #fff6,
+    22cqw 12cqw #fff6,
+    -32cqw 15cqw #fff6;
+}
+.bay::after {
+  left: 3vw;
+  top: 3cqw;
+  width: 8cqw;
+  height: 0.28cqw;
+  border-radius: 1cqw;
+  color: #d5ffe782;
+  @apply bg-current;
+  box-shadow:
+    5vw 6cqw,
+    13vw 4cqw,
+    16vw 18cqw,
+    24vw 11cqw,
+    29vw 24cqw,
+    42vw 15cqw,
+    30vw 16cqw,
+    45vw 4cqw,
+    39vw 7cqw,
+    51vw 13cqw,
+    46vw 21cqw,
+    38vw 19cqw,
+    64vw 22cqw,
+    54vw 24cqw,
+    70vw 28cqw,
+    68vw 25cqw,
+    33vw 5cqw,
+    5vw 20cqw;
+}
+.headland {
+  top: 60%;
+  left: 38%;
+  width: 62%;
+  height: 70%;
+  background: light-dark(#134a42, #071d20);
+  clip-path: polygon(
+    0 38%,
+    7cqw 32%,
+    12cqw 31%,
+    16cqw 16%,
+    21cqw 14%,
+    23cqw 8%,
+    32cqw 7%,
+    42cqw 9%,
+    48cqw 5%,
+    53cqw 6%,
+    59cqw 0,
+    100% 0,
+    100% 100%,
+    19cqw 100%,
+    26cqw 67%,
+    48cqw 56%,
+    51cqw 43%,
+    30cqw 43%,
+    21cqw 40%
+  );
+}
+.headland::before {
+  @apply inset-0;
+  background: #437e725e;
+  clip-path: polygon(
+    0 0,
+    47cqw 0,
+    24cqw 11%,
+    19cqw 26%,
+    15cqw 28%,
+    10cqw 38%,
+    20cqw 31%,
+    32cqw 16%,
+    22cqw 31%,
+    8cqw 38%,
+    0 38%
+  );
+}
+.drawing::after {
+  inset: 37% -8% 33% 76%;
+  background: light-dark(#134a42, #071d20);
+  clip-path: polygon(
+    0 100%,
+    12% 58%,
+    15% 68%,
+    31% 19%,
+    48% 65%,
+    63% 0,
+    83% 63%,
+    89% 31%,
+    100% 90%,
+    100% 100%
+  );
+}
+
+/* Lighthouse */
+.station {
+  left: 61%;
+  width: 13%;
+  bottom: 34%;
+  height: 44%;
+  color: #0d3737;
+}
+.station::before {
+  inset: 10% 0 0;
+  background:
+    linear-gradient(90deg, transparent 60%, #0f223a42 60%),
+    repeating-linear-gradient(#ffefd6 0 8cqw, #f56b41 8cqw 16cqw);
+  clip-path: polygon(25% 0, 75% 0, 100% 100%, 0 100%);
+}
+.station::after {
+  width: 13%;
+  height: 9%;
+  left: 41%;
+  top: 16%;
+  @apply bg-current;
+  box-shadow:
+    0 16cqw,
+    0 32cqw 0 0.7cqw;
+}
+.station i {
+  top: -0.4cqw;
+  left: -9%;
+  width: 118%;
+  height: 4.7cqw;
+  background: repeating-linear-gradient(90deg, #0d3335 0 0.35cqw, transparent 0.35cqw 1.8cqw);
+  border: 0.4cqw solid #0d3335;
+  border-bottom-width: 1.4cqw;
+  z-index: 1;
+}
+.station i::after {
+  top: 4cqw;
+  left: 2%;
+  width: 96%;
+  height: 1.8cqw;
+  background: #17363b;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+}
+.lantern {
+  top: 15.5%;
+  left: 63%;
+  width: 9%;
+  height: 9%;
+  border: 0.65cqw solid #0d3437;
+  background: #a4d5ce;
+}
+.lantern i {
+  @apply inset-0;
+  opacity: var(--night);
+  background: linear-gradient(90deg, #ba723d, #ffe693 24%, #fff5b3 67%, #cb792f);
+}
+.lantern i::before {
+  inset: -125%;
+  border-radius: 50%;
+  background: radial-gradient(#fffce3 5%, #ffdd7ea8 18%, #ffdd7e33 39%, transparent 66%);
+}
+.lantern::after {
+  @apply inset-0;
+  background: linear-gradient(
+    90deg,
+    transparent 21%,
+    #173b39 21% 26%,
+    transparent 26% 74%,
+    #173b39 74% 79%,
+    transparent 79%
+  );
+}
+.copper {
+  left: 61.7%;
+  width: 11.6%;
+  height: 5.4%;
+  top: 11%;
+  background: linear-gradient(105deg, #ffbd69, #ec6b3f 45%, #913b2d 46% 70%, #602b24 71%);
+  border-bottom: 0.9cqw solid #132e33;
+  clip-path: polygon(0 85%, 45% 0, 55% 0, 100% 85%, 100% 100%, 0 100%);
+}
+.station i::before {
+  width: 0.5cqw;
+  height: 3cqw;
+  background: #153737;
+  left: calc(50% - 0.25cqw);
+  bottom: 14cqw;
+}
+
+/* Gulls */
+.gull {
+  top: 36%;
+  left: 8%;
+  width: 7%;
+  height: 4%;
+  color: #fffce5;
+  mix-blend-mode: difference;
+  --flight: 24s;
+  --offset: -1s;
+  --flap: 1.25s;
+}
+.gull:nth-last-child(2) {
+  top: 29%;
+  left: 2%;
+  scale: 0.68;
+  --flight: 28s;
+  --offset: -3s;
+  --flap: 1.1s;
+}
+.gull:last-child {
+  top: 43%;
+  left: 1%;
+  scale: 0.56;
+  --flight: 26s;
+  --offset: -3s;
+  --flap: 0.94s;
+}
+.gull::before,
+.gull::after {
+  width: 54%;
+  height: 67%;
+  top: 45%;
+  border-radius: 50%;
+  border-top: 0.54cqw solid;
+  transform-origin: 94% 24%;
+  rotate: 24deg;
+}
+.gull::after {
+  right: 0;
+  scale: -1 1;
+  transform-origin: 50% 24%;
+  rotate: -24deg;
+}
+@media (max-width: 94rem) {
+  .singularity {
+    --disk-inset: 12%;
+    left: -54%;
+  }
+}
+@media (max-width: 80rem) {
+  .singularity {
+    left: -48%;
+    top: 12%;
+    scale: 0.79;
+  }
+}
+@variant stacked-hero {
+  .coast {
+    --sky: ellipse calc(var(--coast) * 0.81) calc(var(--coast) * 0.72) at
+      calc(100% - var(--coast) * 0.67) calc(100% - var(--water-height));
+  }
+  .singularity {
+    --disk-inset: 20%;
+    left: -37%;
+    top: 17.5%;
+    scale: 0.75;
+  }
+  .stars {
+    top: 10%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home footer::before,
+  .coast::before,
+  .drawing::after,
+  :is(.stars, .bay i, .lantern i, .headland, .ridge),
+  .ridge::after {
+    transition:
+      opacity var(--sky-fade),
+      background-color 1.2s ease-in-out;
+  }
+  /* Stagger the horizontal and vertical travel so each object arcs behind the hills. */
+  .drawing::before {
+    --away: var(--night);
+    --travel: 82cqw;
+  }
+  .singularity {
+    --away: var(--day);
+    --travel: -46cqw;
+  }
+  .drawing::before,
+  .singularity {
+    --delay: calc((1 - var(--away)) * 0.22s);
+    translate: 0 calc(var(--away) * 54cqw);
+    transform: translateX(calc(var(--away) * var(--travel)));
+    transition:
+      transform 0.98s ease-in-out var(--delay),
+      translate 0.9s ease-in-out calc(var(--delay) + var(--night) * 0.08s),
+      opacity 0.08s linear calc(var(--away) * 0.9s);
+  }
+  .event-horizon::before,
+  .lens::before {
+    animation: plasma 11s linear var(--night-loops, 0) reverse;
+  }
+  .disk::before,
+  .disk::after {
+    animation: stream 5s linear var(--night-loops, 0);
+  }
+  .disk::after {
+    animation-duration: 3s;
+  }
+  .bay::before {
+    animation: reflection 4s ease-in-out infinite alternate;
+  }
+  .lantern i::before {
+    animation: pulse 3.8s ease-in-out var(--night-loops, 0);
+  }
+  .gull {
+    animation: glide var(--flight) var(--offset) linear infinite;
+  }
+  .gull::before,
+  .gull::after {
+    animation: flap var(--flap) var(--offset) ease-in-out infinite;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+    scale: 0.6;
+  }
+  46%,
+  54% {
+    opacity: 1;
+    scale: 1.22;
+  }
+}
+@keyframes glide {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -6deg;
+  }
+  23% {
+    translate: 32cqw -11cqw;
+    rotate: 7deg;
+  }
+  45% {
+    translate: 72cqw -5cqw;
+    rotate: 11deg;
+  }
+  56% {
+    translate: 84cqw 4cqw;
+    rotate: -9deg;
+  }
+  73% {
+    translate: 53cqw 12cqw;
+    rotate: 5deg;
+  }
+  95% {
+    translate: 2cqw 6cqw;
+    rotate: -9deg;
+  }
+}
+@keyframes flap {
+  0%,
+  56%,
+  100% {
+    transform: scaleY(1);
+  }
+  28% {
+    transform: scaleY(0.5);
+  }
+}
+@keyframes stream {
+  to {
+    transform: translateX(50%);
+  }
+}
+@keyframes plasma {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes reflection {
+  to {
+    opacity: 0.55;
+    translate: 1cqw 0;
+  }
+}
+@media (forced-colors: active) {
+  .drawing {
+    @apply forced-color-adjust-none;
+  }
+}

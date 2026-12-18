@@ -1,0 +1,45 @@
+<%
+  const rawTo = String(it.to ?? "");
+  const isWebLink = /^(https?:)?\/\//i.test(rawTo) || Boolean(it.external);
+  const isLocalPath = !isWebLink && !/^(#|mailto:|tel:)/i.test(rawTo);
+  // Language links already point at the destination locale.
+  const isPage = isLocalPath && !it.linkLang && !it.static && !it.download;
+  const resolvedHref = isPage && it.href ? it.href(rawTo) : rawTo;
+  const isActive = isPage && it.currentPath === rawTo;
+  const target = it.target ?? (isWebLink ? "_blank" : undefined);
+  const rel = [it.rel, target === "_blank" && "noopener noreferrer"].filter(Boolean).join(" ");
+  const classes = [it.class, isActive ? it.activeClass : ""].filter(Boolean).join(" ");
+-%>
+<a
+  href="<%= resolvedHref %>"
+<% if (classes) { %>  class="<%= classes %>"
+<% } -%>
+<% if (isActive) { %>  aria-current="page"
+<% } -%>
+<% if (it.ariaLabel) { %>  aria-label="<%= it.ariaLabel %>"
+<% } -%>
+<% if (it.linkLang) { %>  lang="<%= it.linkLang %>" hreflang="<%= it.linkLang %>"
+<% } -%>
+<% if (it.type) { %>  type="<%= it.type %>"
+<% } -%>
+<% if (target) { %>  target="<%= target %>"
+<% } -%>
+<% if (target === "_blank") { %>  aria-describedby="new-tab"
+<% } -%>
+<% if (rel) { %>  rel="<%= rel %>"
+<% } -%>
+<% if (it.download === true) { %>  download
+<% } else if (typeof it.download === "string" && it.download) { %>  download="<%= it.download %>"
+<% } -%>
+><% if (it.contentTemplate) { %>
+  <%~ include(it.contentTemplate, { isWebLink }) %>
+<% } else { %>
+<%= it.label %>
+<% } %>
+<% if (it.icon === "arrow-up-right") { %>
+  <%~ include("./arrow-up-right") %>
+<% } else if (it.icon) { %>
+  <span aria-hidden="true"><%= it.icon %></span>
+<% } %>
+<% if (isActive && it.indicator) { %><span class="nav-indicator absolute rounded-full bg-accent" aria-hidden="true"></span><% } %>
+</a>

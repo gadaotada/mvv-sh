@@ -1,0 +1,33 @@
+<svg viewBox="0 0 540 120" class="mt-4 w-full max-w-[36rem]" aria-hidden="true">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#56b7a0"/>
+      <stop offset="1" stop-color="#14665e"/>
+    </linearGradient>
+    <path id="gull" d="M0 0Q9 -2 14 5Q19 -1 28 2Q19 2 14 9Q9 1 0 0"/>
+  </defs>
+
+  <path fill="light-dark(#ffcc78,#fff1ce)" d="M287 78A44 44 0 1 1 373 78Z"/>
+  <g fill="currentColor">
+    <use href="#gull" transform="translate(101 40) rotate(-12)"/>
+    <use href="#gull" transform="translate(137 28) scale(.65)"/>
+    <use href="#gull" transform="translate(277 15) rotate(12) scale(.8)"/>
+  </g>
+  <path fill="#84b7a5" d="M29 79L95 61L116 64L150 54L224 69L271 67L340 78L403 56L453 68L518 79Z"/>
+  <path fill="#44877a" d="M1 78L62 65L113 72L164 63L262 79L369 77L448 46L525 78Z"/>
+  <path fill="#174f49" d="M396 78L442 65L458 53L470 57L482 23L490 49L497 35L505 64L540 78Z"/>
+  <path fill="url(#sea)" d="M0 78H540L460 89L477 93L360 101L384 104L264 112L104 100L150 95Z"/>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path stroke="#fff1cd" d="M296 80H362M310 86H341M324 92H349M313 99H330M328 106H338"/>
+    <path stroke="#71c6b3" d="M69 94H118M120 106H168M218 116H275M391 105H420M431 99H451M419 85H460"/>
+  </g>
+
+  <% // A small cutter crossing the bay. %>
+  <path stroke="currentColor" stroke-width="3" d="M216 5V82"/>
+  <path fill="#ff7044" d="M214 5V15L190 11ZM211 17L159 73H211Z"/>
+  <path fill="#fff1d2" d="M220 12Q258 46 267 74L220 69ZM184 46L197 32H211V46Z"/>
+  <path fill="#e1be94" d="M220 12Q258 46 267 74L253 72Q248 49 220 12"/>
+  <path fill="#103b3b" d="M153 80Q217 85 277 76L257 94H172Z"/>
+  <path fill="#ff804e" d="M160 85Q219 90 271 81L267 85Q213 94 165 89Z"/>
+  <path stroke="#dbf9e4" stroke-width="3" stroke-linecap="round" d="M126 91H162M147 95H269M172 101H224"/>
+</svg>

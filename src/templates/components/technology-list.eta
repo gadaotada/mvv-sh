@@ -1,0 +1,21 @@
+<%
+  const sharedNotes = {
+    github: "projects.sourceControl",
+    gitlab: "projects.sourceControl",
+    jenkins: "projects.cicd",
+  };
+-%>
+<ul class="mt-6 grid gap-4 [@media(width>=22rem)]:grid-cols-2" role="list">
+  <% for (const tech of it.technologies) { %>
+    <li class="flex items-start gap-2 sm:gap-3">
+      <svg class="mt-0.5 size-5 shrink-0 text-accent sm:size-6" fill="currentColor"
+        aria-hidden="true" focusable="false">
+        <use href="/images/technologies.svg#<%= tech %>" />
+      </svg>
+      <div>
+        <strong class="block"><%= it.t("tech." + tech) %></strong>
+        <span class="block text-sm"><%= it.t(sharedNotes[tech] ?? it.key + "." + tech) %></span>
+      </div>
+    </li>
+  <% } %>
+</ul>

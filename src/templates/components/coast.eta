@@ -1,0 +1,20 @@
+<div class="coast pointer-events-none absolute inset-0 @container" role="img" aria-label="<%= it.t("home.coast") %>">
+  <span class="drawing absolute aspect-square @container" aria-hidden="true">
+    <i class="stars left-0 aspect-square rounded-[50%]"></i>
+    <i class="singularity">
+      <i class="lens inset-0"></i>
+      <i class="lens inset-0"></i>
+      <i class="event-horizon top-1/2 aspect-square rounded-[50%]"></i>
+      <i class="disk z-1 rounded-[50%]"></i>
+    </i>
+    <i class="ridge right-0 w-screen"></i>
+    <i class="bay right-0 isolate h-full w-screen"><i></i></i>
+    <i class="headland"></i>
+    <i class="station"><i></i></i>
+    <i class="lantern"><i></i></i>
+    <i class="copper"></i>
+    <i class="gull"></i>
+    <i class="gull"></i>
+    <i class="gull"></i>
+  </span>
+</div>

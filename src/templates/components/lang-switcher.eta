@@ -1,0 +1,17 @@
+<label class="dropdown relative languages">
+  <span class="sr-only"><%= it.t("lang.select") %></span>
+  <select class="h-10 cursor-pointer rounded-lg text-end max-sm:min-h-11" name="language" autocomplete="off">
+    <% for (const item of it.languages) { %>
+      <option lang="<%= item.code %>" value="<%= item.href %>"<% if (item.active) { %> selected<% } %>>
+        <%= item.label %>
+      </option>
+    <% } %>
+  </select>
+</label>
+<noscript>
+  <% for (const item of it.languages) { %>
+    <% if (!item.active) { %>
+      <%~ include("./link", { to: item.href, linkLang: item.code, label: item.label }) %>
+    <% } %>
+  <% } %>
+</noscript>

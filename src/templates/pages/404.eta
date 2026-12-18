@@ -1,0 +1,19 @@
+<%
+  layout("../layouts/base", { ...it, title: `404 · ${it.t("notFound.label")} | ${it.t("site.title")}` });
+-%>
+<div class="grid min-h-full content-center justify-items-center text-center">
+  <%~ include("../components/adrift", it) %>
+  <h1 class="mt-5 mb-0">
+    <span class="sr-only">404 · <%= it.t("notFound.label") %>. </span>
+    <%= it.t("notFound.title") %>
+  </h1>
+  <p class="lead mt-4"><%= it.t("notFound.message") %></p>
+  <div class="actions justify-center">
+    <%~ include("../components/link", {
+      to: "/", class: "action-button", label: it.t("notFound.home"), icon: "arrow-up-right",
+    }) %>
+    <%~ include("../components/link", {
+      to: "/projects", class: "inline-flex min-h-11 items-center font-semibold", label: it.t("notFound.projects"),
+    }) %>
+  </div>
+</div>

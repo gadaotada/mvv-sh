@@ -1,0 +1,74 @@
+<svg viewBox="0 0 640 264" aria-hidden="true" class="w-full max-w-[40rem] text-accent">
+  <defs>
+    <linearGradient id="four-fill" x2="0" y2="1">
+      <stop stop-color="currentColor"/>
+      <stop offset="1" stop-color="light-dark(#07433c,#4db595)"/>
+    </linearGradient>
+    <path id="four" fill-rule="evenodd" d="M75 0H120V105H140V139H120V166H80V139H0V106ZM80 48L40 105H80Z"/>
+    <linearGradient id="ring-fill" x2="0.35" y2="1">
+      <stop stop-color="#ffab61"/>
+      <stop offset=".48" stop-color="#fa7143"/>
+      <stop offset="1" stop-color="#db4931"/>
+    </linearGradient>
+    <linearGradient id="foam" x2="0" y2="1">
+      <stop stop-color="light-dark(#55b79c,#4b9d92)"/>
+      <stop offset="1" stop-color="light-dark(#167f77,#205859)"/>
+    </linearGradient>
+    <path id="gull" d="M0 0Q15 -4 23 10Q32 0 46 5Q31 3 22 15Q16 3 0 0Z"/>
+    <path id="glint" d="M0 -7Q0 0 5 0Q0 0 0 7Q0 0 -5 0Q0 0 0 -7Z"/>
+  </defs>
+
+  <g fill="currentColor">
+    <use href="#gull" transform="translate(48 83) rotate(-13)"/>
+    <use href="#gull" transform="translate(96 47) scale(.64)"/>
+    <use href="#glint" transform="translate(228 36)"/>
+    <use href="#glint" transform="translate(463 29) scale(.78)"/>
+    <use href="#glint" transform="translate(583 124) scale(1.25)"/>
+    <use href="#glint" transform="translate(62 153) scale(.74)"/>
+    <circle cx="565" cy="72" r="2"/>
+    <circle cx="417" cy="49" r="2"/>
+    <circle cx="256" cy="16" r="1.7"/>
+    <circle cx="74" cy="122" r="1.7"/>
+  </g>
+
+  <% // A small gull rides the starboard four. %>
+  <g transform="translate(10 0) rotate(6 482 142)">
+    <use href="#four" x="412" y="52" fill="#144c46"/>
+    <use href="#four" x="412" y="44" fill="url(#four-fill)"/>
+    <path d="M502 36V44M511 36V44" stroke="#f4924e" stroke-width="3"/>
+    <path fill="#fff3d8" stroke="light-dark(#477a73,transparent)" stroke-width="2.5" paint-order="stroke"
+      d="M476 24L497 26Q510 26 511 17A9 9 0 0 1 529 19Q528 39 507 39Q493 39 476 24Z"/>
+    <path fill="#fe9354" d="M528 17Q535 17 539 22L527 21Z"/>
+    <circle cx="523" cy="17" r="1.7" fill="#133b3c"/>
+    <path fill="#7b9f9e" d="M476 24Q505 20 512 30Q497 36 476 24Z"/>
+    <path fill="#204b50" d="M476 24L492 23L487 29Z"/>
+  </g>
+  <g transform="translate(-10 0) rotate(-7 158 142)">
+    <use href="#four" x="86" y="52" fill="#144c46"/>
+    <use href="#four" x="86" y="44" fill="url(#four-fill)"/>
+  </g>
+
+  <g transform="translate(320 136)">
+    <g class="motion-safe:animate-adrift">
+      <g transform="rotate(-18)" fill="none">
+        <path stroke="light-dark(#c59467,#e8c99a)" stroke-width="4"
+          d="M0 -83Q95 -95 83 0Q95 95 0 83Q-95 95 -83 0Q-95 -95 0 -83Z"/>
+        <circle cy="6" r="62" stroke="#973e2d" stroke-width="44"/>
+        <circle r="62" stroke="url(#ring-fill)" stroke-width="44"/>
+        <circle r="62" pathLength="360" stroke="#fff3d9" stroke-width="44" stroke-dasharray="30 60" stroke-dashoffset="15"/>
+        <circle r="43" stroke="#a73e2c" stroke-opacity=".2" stroke-width="6"/>
+        <path stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"
+          d="M-74 0A74 74 0 0 1 25 -70M38 -64Q53 -55 61 -42"/>
+      </g>
+    </g>
+  </g>
+
+  <% // Break the waterline into overlapping swells and short reflections. %>
+  <path fill="url(#foam)" d="M10 214Q53 198 96 205T182 201T274 204T366 204T458 201T550 206Q594 199 630 214Q579 210 523 222T412 225T317 226T204 224T94 219Q52 210 10 214Z"/>
+  <path fill="light-dark(#126a67,#19484c)" d="M48 223Q91 209 149 217T254 214T348 215T436 212T522 219Q565 211 602 223Q556 218 494 230T376 231T264 232T154 229T48 223Z"/>
+  <g fill="none" stroke-linecap="round" stroke-width="3">
+    <path stroke="#bbf4d8" d="M76 208Q109 212 142 206M197 204Q221 200 243 205M284 213Q302 215 322 211M387 208Q408 203 424 205M486 209Q511 215 539 210"/>
+    <path stroke="currentColor" opacity=".7" d="M77 232H112M145 240H226M193 249H216M281 233H358M405 241H498M445 249H464M525 232H558"/>
+    <path stroke="#f39660" d="M292 243H332M311 252H344"/>
+  </g>
+</svg>

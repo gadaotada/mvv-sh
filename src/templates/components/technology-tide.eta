@@ -1,0 +1,22 @@
+<ul class="tide pointer-events-none absolute inset-x-0 bottom-0 h-(--water-height)" role="list"
+    aria-label="<%= it.t("home.technologies") %>" hidden>
+  <% for (let slot = 0; slot < 3; slot++) { %>
+    <li class="absolute [translate:-50%_-50%]">
+      <button type="button" aria-expanded="false"
+        class="tide-button group pointer-events-auto relative grid aspect-square cursor-pointer place-items-center rounded-full">
+        <span class="tide-current absolute size-(--size)" aria-hidden="true">
+          <span class="tide-buoy absolute inset-0">
+            <% for (const layer of ["air", "water"]) { %>
+              <span class="tide-<%= layer %> absolute inset-0">
+                <svg class="size-full" viewBox="0 0 24 24" fill="currentColor"><use /></svg>
+              </span>
+            <% } %>
+          </span>
+          <span class="tide-wake"></span>
+        </span>
+        <span class="tide-name pointer-events-none invisible absolute font-semibold whitespace-nowrap
+                     group-aria-expanded:visible"></span>
+      </button>
+    </li>
+  <% } %>
+</ul>

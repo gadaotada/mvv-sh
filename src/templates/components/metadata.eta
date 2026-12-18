@@ -1,0 +1,29 @@
+<title><%= it.title %></title>
+<meta name="description" content="<%= it.description %>">
+<meta name="author" content="<%= it.author %>">
+<meta name="keywords" content="<%= it.keywords %>">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="<%= it.url %>">
+<% for (const { lang, href } of it.alternates) { %>
+  <link rel="alternate" hreflang="<%= lang %>" href="<%= href %>">
+<% } %>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= it.siteName %>">
+<meta property="og:locale" content="<%= it.locale %>">
+<% for (const locale of it.otherLocales) { %>
+  <meta property="og:locale:alternate" content="<%= locale %>">
+<% } %>
+<meta property="og:url" content="<%= it.url %>">
+<meta property="og:title" content="<%= it.title %>">
+<meta property="og:description" content="<%= it.description %>">
+<meta property="og:image" content="<%= it.image.url %>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="<%= it.image.width %>">
+<meta property="og:image:height" content="<%= it.image.height %>">
+<meta property="og:image:alt" content="<%= it.image.alt %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= it.title %>">
+<meta name="twitter:description" content="<%= it.description %>">
+<meta name="twitter:image" content="<%= it.image.url %>">
+<meta name="twitter:image:alt" content="<%= it.image.alt %>">
+<script type="application/ld+json"><%~ it.jsonLd %></script>

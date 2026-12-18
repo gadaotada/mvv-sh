@@ -1,0 +1,196 @@
+/* Keep the marks in the open water to the left of the lighthouse. */
+.tide {
+  color: light-dark(#e2f7d8, #b3e8d9);
+}
+.tide li {
+  --size: clamp(1.7rem, var(--coast) * 0.065, 3.5rem);
+  --tilt: -7deg;
+  --period: 5.2s;
+  --delay: -2s;
+  --depth: -0.15;
+  left: 11.5%;
+  top: 46%;
+}
+.tide li:nth-child(2) {
+  left: 29%;
+  top: 74%;
+  --tilt: 8deg;
+  --period: 4.7s;
+  --delay: -4s;
+  --size: clamp(2rem, var(--coast) * 0.078, 4rem);
+}
+.tide li:nth-child(3) {
+  left: 45%;
+  top: 36%;
+  --tilt: -4deg;
+  --period: 6s;
+  --delay: -0.7s;
+  --size: clamp(1.625rem, var(--coast) * 0.059, 3rem);
+}
+@variant stacked-hero {
+  .tide li:first-child {
+    left: 11%;
+    top: 44%;
+  }
+  .tide li:nth-child(2) {
+    left: 35%;
+    top: 74%;
+  }
+  .tide li:nth-child(3) {
+    @apply hidden;
+  }
+}
+.tide-button {
+  width: max(3rem, var(--size) * 1.75);
+  -webkit-tap-highlight-color: transparent;
+}
+/* The initials sit low in the TypeScript mark. */
+.tide-button[data-id="typescript"] {
+  --depth: -0.32;
+}
+.tide-buoy svg {
+  translate: 0 calc(var(--depth) * 100%);
+  rotate: var(--tilt);
+}
+/* The two copies share a waterline. Fade and offset the submerged part. */
+.tide-air {
+  opacity: 0.88;
+  clip-path: polygon(0 -100%, 100% -100%, 100% 51%, 73% 49%, 46% 52%, 17% 49%, 0 51%);
+}
+.tide-water {
+  translate: 2% 0;
+  opacity: 0.32;
+  mask-image: linear-gradient(transparent 51%, black 52%, transparent 92%);
+  filter: blur(0.55px);
+}
+.tide-wake,
+.tide-wake::before,
+.tide-wake::after {
+  @apply absolute rounded-[100%] bg-current;
+  height: max(1px, var(--size) * 0.037);
+}
+.tide-wake {
+  width: 150%;
+  left: -25%;
+  top: 50%;
+  opacity: 0.81;
+}
+.tide-wake::before,
+.tide-wake::after {
+  content: "";
+  opacity: 0.64;
+}
+.tide-wake::before {
+  width: 45%;
+  top: calc(var(--size) * 0.11);
+  left: 11%;
+}
+.tide-wake::after {
+  width: 32%;
+  top: calc(var(--size) * 0.18);
+  right: 12%;
+}
+.tide-name {
+  bottom: calc(50% + var(--size) * 1.22);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8125rem;
+  color: #ebffea;
+  background: #092d32;
+  border: 1px solid #c6ffe34d;
+  border-radius: 0.45rem;
+}
+.tide-button[aria-expanded="true"] .tide-air {
+  opacity: 1;
+}
+.tide-button[aria-expanded="true"] .tide-buoy svg {
+  translate: 0 -52%;
+  rotate: 0deg;
+}
+.tide-button[aria-expanded="true"] :is(.tide-current, .tide-buoy) {
+  animation-play-state: paused;
+}
+.tide li:first-child .tide-name {
+  left: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tide-button[data-diving] .tide-buoy svg {
+    animation: tide-dive 1s ease-in-out 2 alternate;
+  }
+  .tide {
+    transition: color var(--ui-fade, 0s 0.6s);
+  }
+  .tide-buoy svg {
+    transition:
+      translate 0.35s ease,
+      rotate 0.35s ease;
+  }
+  .tide-current {
+    animation: swell var(--period) ease-in-out var(--delay) infinite;
+  }
+  .tide-buoy {
+    animation: rock var(--period) ease-in-out var(--delay) infinite;
+  }
+  .tide-wake {
+    animation: ripple var(--period) ease-in-out var(--delay) infinite;
+  }
+  .tide[data-paused] :is(.tide-current, .tide-buoy, .tide-wake) {
+    animation-play-state: paused;
+  }
+}
+@keyframes tide-dive {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translateY(90%);
+    opacity: 0;
+  }
+}
+@keyframes swell {
+  0%,
+  100% {
+    transform: translate(-12%, 4%);
+  }
+  25% {
+    transform: translate(-3%, -4%);
+  }
+  50% {
+    transform: translate(12%, 2%);
+  }
+  75% {
+    transform: translate(1%, -2%);
+  }
+}
+@keyframes rock {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes ripple {
+  0%,
+  100% {
+    scale: 0.9 1;
+    opacity: 0.68;
+  }
+  50% {
+    scale: 1.1 1;
+    opacity: 0.94;
+  }
+}
+.tide-controls svg {
+  @apply size-[1.1rem] fill-none stroke-current stroke-2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (forced-colors: active) {
+  .tide-button {
+    background: Canvas;
+    color: ButtonText;
+  }
+}

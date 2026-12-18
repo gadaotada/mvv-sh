@@ -1,0 +1,13 @@
+<%
+  const credit = (to, key) => include("./link", { to, class: "font-semibold text-accent", label: it.t(key) }).trim();
+  const typescript = credit("https://www.typescriptlang.org/", "footer.typescript");
+  const eta = credit("https://eta.js.org/", "footer.eta");
+  const tailwind = credit("https://tailwindcss.com/", "footer.tailwind");
+-%>
+<footer class="flex items-center justify-between gap-2 text-sm max-sm:flex-col max-sm:text-center">
+  <p><%= it.t("footer.copyright", { year: new Date().getFullYear() }) %></p>
+  <% if (it.currentPath === "/") { %>
+    <%~ include("./technology-controls", it) %>
+  <% } %>
+  <p><%= it.t("footer.builtWith") %> <%~ typescript %>, <%~ eta %> <%= it.t("footer.and") %> <%~ tailwind %>.</p>
+</footer>

@@ -1,0 +1,77 @@
+<%
+  layout("../layouts/base", it);
+  const featuredTechCount = 6;
+  const monthYear = new Intl.DateTimeFormat(it.lang, {
+    month: "long", year: "numeric", timeZone: "UTC",
+  });
+  const sizes = "(max-width: 48rem) 90vw, (width < 80rem) 88vw, min(41.5vw, 40rem)";
+  const projectImage = (source, alt, priority) => ({
+    ...it.projectImage(source), sizes, alt, priority, class: "w-full rounded-xl",
+  });
+-%>
+<h1 class="mt-0"><%= it.t("projects.title") %></h1>
+<p class="lead"><%= it.t("projects.intro") %></p>
+
+<% for (const [projectIndex, project] of it.projects.entries()) {
+  const { id, screens, dates, ongoing, technologies } = project;
+  const featuredTechnologies = technologies.slice(0, featuredTechCount);
+  const moreTechnologies = technologies.slice(featuredTechCount);
+  const key = "projects." + id;
+  const slides = screens?.map((screen, index) => {
+    const source = index === 0 ? id : id + "-" + screen;
+    const screenKey = key + "." + screen;
+    const priority = projectIndex === 0 && index === 0;
+    return {
+      caption: it.t(screenKey),
+      image: projectImage(source, it.t(screenKey + ".alt"), priority),
+    };
+  });
+%>
+  <section id="<%= id %>" class="page-section page-columns max-xl:grid-cols-1">
+    <div class="min-w-0">
+      <h2 class="section-title"><%= it.t(key + ".title") %></h2>
+      <% if (dates) { %>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-accent">
+          <% for (const [milestone, date] of Object.entries(dates)) { %>
+            <span>
+              <%= it.t("projects." + milestone) + " " %>
+              <% if (Array.isArray(date)) { %>
+                <%= monthYear.formatRange(new Date(date[0]), new Date(date[1])) %>
+              <% } else { %>
+                <time datetime="<%= date %>"><%= monthYear.format(new Date(date)) %></time>
+              <% } %>
+            </span>
+          <% } %>
+          <% if (ongoing) { %>
+            <span><%= it.t("projects.ongoing") %></span>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+    <div class="col-start-1 min-w-0">
+      <% if (project.example) { %>
+        <%~ include(project.example, it) %>
+      <% } else { %>
+        <%~ include("../components/gallery", { slides, label: it.t(key + ".title") }) %>
+      <% } %>
+    </div>
+    <div>
+      <p><%= it.t(key + ".body") %></p>
+      <%~ include("../components/technology-list", { key, technologies: featuredTechnologies }) %>
+      <% if (moreTechnologies.length) { %>
+        <details class="mt-2">
+          <summary class="w-fit cursor-pointer py-3 font-semibold text-accent hover:underline underline-offset-4">
+            <%= it.t("projects.moreTechnologies", { count: moreTechnologies.length }) %>
+          </summary>
+          <%~ include("../components/technology-list", { key, technologies: moreTechnologies }) %>
+        </details>
+      <% } %>
+      <% if (project.repository) { %>
+        <%~ include("../components/link", {
+          to: project.repository, label: it.t("projects.viewSource"), icon: "arrow-up-right",
+          class: "mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline underline-offset-4",
+        }) %>
+      <% } %>
+    </div>
+  </section>
+<% } %>
