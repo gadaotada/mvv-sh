@@ -11,6 +11,7 @@ import { tideSprite } from "./assets/tide-sprite.ts";
 import { generateImages } from "./images.ts";
 import { cacheDir, distDir, publicDir, staticAssetPath } from "./paths.ts";
 import { writeSiteFiles } from "./sitemap.ts";
+import { htmlToMarkdown } from "../src/converter/index.ts";
 
 const pages: PageConfig[] = [...PAGES, NOT_FOUND_PAGE];
 
@@ -50,7 +51,13 @@ async function buildPages(origin: string) {
             if (page !== NOT_FOUND_PAGE) rules.push(...redirectRules(route, aliases));
 
             const html = await renderPage(page, lang, styles);
-            await writeOutput(staticAssetPath(route), html);
+            const path = staticAssetPath(route);
+            const markdown = htmlToMarkdown(html);
+
+            await Promise.all([
+                writeOutput(path, html),
+                writeOutput(path.replace(/\.html$/, ".md"), markdown),
+            ]);
 
             // Keep HTML redirects as a fallback for hosts that don't read _redirects.
             if (!aliases.length) return;
