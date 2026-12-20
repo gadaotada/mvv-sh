@@ -93,6 +93,8 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+        // Stop watching even if the header arrived without the saved option.
+        themeObserver.disconnect();
         const header = document.querySelector(".site-header");
         const menu = document.getElementById("site-menu");
         header.querySelector('a[aria-current="page"]')?.addEventListener("click", (event) => {
